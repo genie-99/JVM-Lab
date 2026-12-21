@@ -1,0 +1,25 @@
+# Java build output
+*.class
+out/
+build/
+target/
+
+# JVM 산출물 (크기가 큼 — NOTE.md 에 요약만)
+*.hprof
+*.jfr
+hs_err_pid*.log
+replay_pid*.log
+
+# 연습장 (experiments/_scratch/ 등)
+experiments/_*/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Claude Code 로컬 파일
+.claude/settings.local.json
+.claude/logs/
+__pycache__/
