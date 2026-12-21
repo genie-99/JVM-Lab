@@ -4,7 +4,7 @@
   python3 scripts/new_exp.py <slug> "<제목>" [tag1,tag2]
 
   예) python3 scripts/new_exp.py string-intern "String.intern 과 String Pool" string,heap
-      → experiments/2026-12-21-string-intern/NOTE.md
+      → experiments/string-intern/NOTE.md   (날짜는 NOTE.md 의 date: 에 기록)
 """
 import datetime
 import re
@@ -39,10 +39,10 @@ def main():
     title = sys.argv[2].strip()
     tags = [t.strip() for t in (sys.argv[3] if len(sys.argv) > 3 else "").split(",") if t.strip()]
     date = datetime.date.today().isoformat()
-    name = "{}-{}".format(date, slug)
+    name = slug
     target = ROOT / "experiments" / name
     if target.exists():
-        print("이미 있어요: experiments/" + name, file=sys.stderr)
+        print("이미 있어요: experiments/{0} — 다른 이름을 쓰세요 (예: {0}-2)".format(name), file=sys.stderr)
         return 1
 
     note = (ROOT / "templates" / "NOTE.md").read_text(encoding="utf-8")

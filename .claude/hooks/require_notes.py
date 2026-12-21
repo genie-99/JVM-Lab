@@ -50,7 +50,7 @@ def problems():
                            "(끝내거나 계획에서 빼세요).".format(exp.slug, todo))
     stray = stray_java()
     if stray:
-        out.append("- experiments/ 밖의 Java 파일 {} → `experiments/<날짜-주제>/` 로 옮기고 NOTE.md 에 "
+        out.append("- experiments/ 밖의 Java 파일 {} → `experiments/<주제>/` 로 옮기고 NOTE.md 에 "
                    "기록하세요 (사용자가 만든 파일이면 옮기기 전에 확인).".format(
                        ", ".join("`{}`".format(rel(p)) for p in stray[:5])))
     return out

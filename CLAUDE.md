@@ -18,7 +18,7 @@ Java/JVM 을 **사용자가 직접 코드를 쳐 보며** step 단위로 실험�
 ## 구조
 
 ```
-experiments/YYYY-MM-DD-<slug>/   실험 1개 = 주제 1개
+experiments/<slug>/              실험 1개 = 주제 1개 (날짜는 NOTE.md 의 date:, 같은 주제를 다시 하면 <slug>-2)
   NOTE.md                        정리된 기록 (Claude 가 쓰고 사용자가 보완)
   Step01.java, Step02.java ...   사용자가 직접 친 코드 (step 마다 파일을 새로 — 이전 step 보존)
   또는 step1/Main.java ...       step 폴더 방식: 자료처럼 javac Main.java → java Main → javap -c Main 을 그대로 쓸 때

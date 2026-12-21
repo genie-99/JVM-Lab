@@ -127,7 +127,7 @@ def parse_frontmatter(text):
 
 
 class Experiment:
-    """experiments/<YYYY-MM-DD-slug>/ 하나."""
+    """experiments/<slug>/ 하나."""
 
     def __init__(self, path):
         self.path = Path(path)

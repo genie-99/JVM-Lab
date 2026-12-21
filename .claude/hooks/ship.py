@@ -100,13 +100,13 @@ def render_index(base, shipping):
             if e.status == "done" and (e.slug in shipping or exists_in(base, e.rel + "/NOTE.md"))]
     if not rows:
         return "_아직 완료된 실험이 없습니다._"
-    rows.sort(key=lambda e: e.slug, reverse=True)
+    rows.sort(key=lambda e: (e.meta.get("date") or "", e.slug), reverse=True)
     lines = ["| 날짜 | 실험 | 태그 | Steps |", "|---|---|---|---|"]
     for e in rows:
         done, todo = e.checkboxes()
         tags = " ".join("`{}`".format(t) for t in e.tags()) or "-"
         lines.append("| {} | [{}]({}/NOTE.md) | {} | {} |".format(
-            e.meta.get("date") or e.slug[:10], e.title.replace("|", "\\|"), e.rel, tags, done + todo))
+            e.meta.get("date") or "-", e.title.replace("|", "\\|"), e.rel, tags, done + todo))
     return "\n".join(lines)
 
 
