@@ -69,8 +69,28 @@ def blocks_text(content):
 
 
 # ---------------------------------------------------------------- prompt
+PASTE_TAG_RE = re.compile(r"^\s*</?pasted_content\b[^>]*>\s*$")
+CSS_BLOB_RE = re.compile(r"\{font-family:|@keyframes\s")
+LONG_LINE, KEEP_CHARS = 1000, 200
+
+
+def clean_line(line):
+    """붙여넣은 자료의 노이즈 한 줄 정리. 지울 줄이면 None."""
+    if PASTE_TAG_RE.match(line):
+        return None
+    if len(line) > LONG_LINE:
+        if CSS_BLOB_RE.search(line):
+            return "(붙여넣은 다이어그램 스타일 생략)"
+        return "{}… ({}자 생략)".format(line[:KEEP_CHARS], len(line) - KEEP_CHARS)
+    return line
+
+
+def clean_prompt(text):
+    return "\n".join(c for c in (clean_line(line) for line in text.splitlines()) if c is not None).strip()
+
+
 def on_prompt(data):
-    p = (data.get("prompt") or "").strip()
+    p = clean_prompt(data.get("prompt") or "")
     if not p:
         return
     quoted = "\n".join("> " + line if line.strip() else ">" for line in sanitize(p).splitlines())

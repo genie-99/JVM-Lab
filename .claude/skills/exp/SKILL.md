@@ -35,6 +35,8 @@ argument-hint: "new <주제> | next | check [N] | hint | done | status"
 - ❓ 예측: 실행하면 어떻게 나올까요? 그렇게 생각한 이유는?
 ```
 
+- 파일 방식은 실험마다 하나로 통일한다: `StepNN.java` (단일 파일 실행) 또는 `stepN/Main.java`
+  (`cd …/stepN && javac Main.java && java Main` — 자료가 javac/javap 를 그대로 쓰거나 step 마다 같은 클래스 이름을 쓸 때).
 - 골격이 필요하면 빈칸(`/* ??? */`)이 있는 수준까지만 준다.
 - NOTE.md 에 `## Step N — <제목>` 섹션을 만들고 **목표**를 적어 둔다.
 - 사용자가 예측을 말하면 NOTE.md **예측** 칸에 그대로 적는다.

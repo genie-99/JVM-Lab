@@ -21,6 +21,7 @@ Java/JVM 을 **사용자가 직접 코드를 쳐 보며** step 단위로 실험�
 experiments/YYYY-MM-DD-<slug>/   실험 1개 = 주제 1개
   NOTE.md                        정리된 기록 (Claude 가 쓰고 사용자가 보완)
   Step01.java, Step02.java ...   사용자가 직접 친 코드 (step 마다 파일을 새로 — 이전 step 보존)
+  또는 step1/Main.java ...       step 폴더 방식: 자료처럼 javac Main.java → java Main → javap -c Main 을 그대로 쓸 때
 experiments/_<이름>/             연습장. git · hook 모두 무시
 journal/YYYY-MM-DD.md            hook 이 자동 기록하는 원본 로그 (질문 · java 실행 · 답변). 손대지 않는다
 templates/NOTE.md                NOTE 형식
@@ -41,7 +42,7 @@ scripts/new_exp.py               새 실험 폴더 생성
 ## 기록 규칙 (Stop hook `require_notes.py` 가 강제)
 
 - 실험 폴더 파일이 NOTE.md 보다 새로우면 종료가 막힌다 → 해당 step 기록을 갱신한다.
-- `StepNN.java` 마다 NOTE.md 에 `## Step N` 섹션이 있어야 한다.
+- `StepNN.java` (또는 `stepN/` 폴더) 마다 NOTE.md 에 `## Step N` 섹션이 있어야 한다.
 - 결과 칸에는 실제 실행 명령과 출력을 그대로 넣는다 (요약은 관찰 칸에). journal 에서 복사해도 된다.
 - `.java` 는 `experiments/<실험>/` 안에만 둔다.
 - `status: done` 조건: `<!-- TODO` 0개, 계획 체크박스 전부 `[x]`.

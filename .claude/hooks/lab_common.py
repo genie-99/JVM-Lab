@@ -15,6 +15,8 @@ HOME = str(Path.home())
 
 # StepNN*.java  (Step01.java, Step2_Intern.java ...)
 STEP_FILE_RE = re.compile(r"^Step0*(\d+)(?!\d).*\.java$", re.I)
+# stepN/ 폴더 안의 파일 (step1/Main.java ...)
+STEP_DIR_RE = re.compile(r"^step0*(\d+)$", re.I)
 TODO_RE = re.compile(r"<!--\s*TODO")
 FRONT_RE = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|\Z)", re.S)
 
@@ -154,9 +156,12 @@ class Experiment:
         return [p for p in self.files() if p.stat().st_mtime > t]
 
     def step_numbers(self):
+        """코드가 있는 step 번호: StepNN*.java 파일, 또는 stepN/ 폴더 안의 파일."""
         nums = set()
         for p in self.files():
-            m = STEP_FILE_RE.match(p.name)
+            parts = p.relative_to(self.path).parts
+            m = STEP_DIR_RE.match(parts[0]) if len(parts) > 1 else None
+            m = m or STEP_FILE_RE.match(p.name)
             if m:
                 nums.add(int(m.group(1)))
         return sorted(nums)
